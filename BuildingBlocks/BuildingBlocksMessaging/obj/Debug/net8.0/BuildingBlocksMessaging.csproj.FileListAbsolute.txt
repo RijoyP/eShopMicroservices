@@ -1,0 +1,13 @@
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\BuildingBlocksMessaging\bin\Debug\net8.0\BuildingBlocksMessaging.deps.json
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\BuildingBlocksMessaging\bin\Debug\net8.0\BuildingBlocksMessaging.dll
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\BuildingBlocksMessaging\bin\Debug\net8.0\BuildingBlocksMessaging.pdb
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\BuildingBlocksMessaging\obj\Debug\net8.0\BuildingBlocksMessaging.GeneratedMSBuildEditorConfig.editorconfig
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\BuildingBlocksMessaging\obj\Debug\net8.0\BuildingBlocksMessaging.AssemblyInfoInputs.cache
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\BuildingBlocksMessaging\obj\Debug\net8.0\BuildingBlocksMessaging.AssemblyInfo.cs
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\BuildingBlocksMessaging\obj\Debug\net8.0\BuildingBlocksMessaging.csproj.CoreCompileInputs.cache
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\BuildingBlocksMessaging\obj\Debug\net8.0\BuildingBlocksMessaging.sourcelink.json
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\BuildingBlocksMessaging\obj\Debug\net8.0\BuildingBlocksMessaging.dll
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\BuildingBlocksMessaging\obj\Debug\net8.0\refint\BuildingBlocksMessaging.dll
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\BuildingBlocksMessaging\obj\Debug\net8.0\BuildingBlocksMessaging.pdb
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\BuildingBlocksMessaging\obj\Debug\net8.0\ref\BuildingBlocksMessaging.dll
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\BuildingBlocksMessaging\obj\Debug\net8.0\BuildingBlocksMessaging.csproj.AssemblyReference.cache

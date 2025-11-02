@@ -1,0 +1,63 @@
+# values-basketapi.yaml
+
+replicaCount: 1
+
+image:
+  repository: eshopmicroserviceacr.azurecr.io/basketapi
+  tag: "937"
+  pullPolicy: IfNotPresent
+
+#imagePullSecrets:
+  #- name: eshop-acr-secret  # Create this secret with your ACR credentials
+
+service:
+  type: ClusterIP
+  port: 80
+  containerPort: 8080
+  protocol: TCP
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+
+serviceAccount:
+  create: true
+
+podAnnotations: {}
+
+podSecurityContext: {}
+securityContext: {}
+
+autoscaling:
+  enabled: false
+
+ingress:
+  enabled: false
+
+env:
+  - name: ASPNETCORE_ENVIRONMENT
+    value: Development
+  - name: ASPNETCORE_URLS
+    value: "http://+:8080;https://+:8081"
+  - name: ConnectionStrings__Database
+    value: "Server=basketdb;Port=5432;User Id=postgres;Password=postgres123;Database=BasketDB;"
+  - name: ConnectionStrings__Redis
+    value: "distributedcache:6379"
+  - name: GrpcSetting__DiscountUrl
+    value: "https://discountapi:8080"
+  - name: MessageBrocker__Host
+    value: "amqp://ecommerce-mq:5672"
+  - name: MessageBrocker__UserName
+    value: "guest"
+  - name: MessageBrocker__Password
+    value: "guest"
+  - name: AuthAD__Authority
+    value: "https://duedendidentityserver:8081"
+
+nodeSelector: {}
+affinity: {}
+tolerations: []

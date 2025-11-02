@@ -1,0 +1,13 @@
+C:\Learn\CleanArchitect\eShopMicroService\Services\Order\Order.Domain\bin\Debug\net8.0\Order.Domain.deps.json
+C:\Learn\CleanArchitect\eShopMicroService\Services\Order\Order.Domain\bin\Debug\net8.0\Order.Domain.dll
+C:\Learn\CleanArchitect\eShopMicroService\Services\Order\Order.Domain\bin\Debug\net8.0\Order.Domain.pdb
+C:\Learn\CleanArchitect\eShopMicroService\Services\Order\Order.Domain\obj\Debug\net8.0\Order.Domain.csproj.AssemblyReference.cache
+C:\Learn\CleanArchitect\eShopMicroService\Services\Order\Order.Domain\obj\Debug\net8.0\Order.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Learn\CleanArchitect\eShopMicroService\Services\Order\Order.Domain\obj\Debug\net8.0\Order.Domain.AssemblyInfoInputs.cache
+C:\Learn\CleanArchitect\eShopMicroService\Services\Order\Order.Domain\obj\Debug\net8.0\Order.Domain.AssemblyInfo.cs
+C:\Learn\CleanArchitect\eShopMicroService\Services\Order\Order.Domain\obj\Debug\net8.0\Order.Domain.csproj.CoreCompileInputs.cache
+C:\Learn\CleanArchitect\eShopMicroService\Services\Order\Order.Domain\obj\Debug\net8.0\Order.Domain.dll
+C:\Learn\CleanArchitect\eShopMicroService\Services\Order\Order.Domain\obj\Debug\net8.0\refint\Order.Domain.dll
+C:\Learn\CleanArchitect\eShopMicroService\Services\Order\Order.Domain\obj\Debug\net8.0\Order.Domain.pdb
+C:\Learn\CleanArchitect\eShopMicroService\Services\Order\Order.Domain\obj\Debug\net8.0\ref\Order.Domain.dll
+C:\Learn\CleanArchitect\eShopMicroService\Services\Order\Order.Domain\obj\Debug\net8.0\Order.Domain.sourcelink.json

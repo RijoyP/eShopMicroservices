@@ -1,0 +1,25 @@
+trigger:
+  branches:
+    include:
+      - main
+
+variables:
+- group: Dev
+
+resources:
+  repositories:
+    - repository: templates
+      type: git
+      name: Base Foundation/CICD-Templates
+      ref: refs/heads/main
+
+extends:
+  template: applications/profiles/dotnet/dotnet-build-linting-unit-tests-trivy-all.yaml@templates
+  parameters:
+    serviceConnection: $(serviceConnection)
+    applicationFolder: 'Services/Order/OrderApi'
+    dotnetVersion: '8.0.x'
+    unitTestProjectPath: 'Services/Order/Order.Tests'
+    imageName: orderapi
+    
+

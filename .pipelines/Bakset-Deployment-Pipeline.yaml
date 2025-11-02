@@ -1,0 +1,29 @@
+trigger:
+  branches:
+    include:
+      - main
+
+variables:
+- group: Dev
+
+
+resources:
+  repositories:
+    - repository: templates
+      type: git
+      name: Base Foundation/CICD-Templates
+      ref: refs/heads/main
+
+extends:
+  template: applications/profiles/dotnet/dotnet-build-linting-unit-tests-trivy-push-acr.yaml@templates
+  parameters:
+    vmImage: 'ubuntu-latest'
+    poolName: ''
+    serviceConnection: $(serviceConnection)
+    applicationFolder: 'Services/Basket/BasketApi'
+    dotnetVersion: '8.0.x'
+    unitTestProjectPath: 'Services/Basket/BasketApi.Tests'
+    acrRegistry: $(acrName)
+    imageName: basketapi
+    
+

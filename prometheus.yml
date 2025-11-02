@@ -1,0 +1,19 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: 'catelogapi'
+    static_configs:
+      - targets: ['catelogapi:8080']
+  
+  - job_name: 'basketapi'
+    static_configs:
+      - targets: ['basketapi:8080']
+
+  - job_name: 'orderapi'
+    static_configs:
+      - targets: ['orderapi:8080']
+
+  - job_name: 'discountapi'
+    static_configs:
+      - targets: ['discountapi:8081']

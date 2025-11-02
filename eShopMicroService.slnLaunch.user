@@ -1,0 +1,35 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "Services\\Catelog\\CatelogApi\\CatelogApi.csproj",
+        "Action": "StartWithoutDebugging"
+      },
+      {
+        "Path": "Services\\Basket\\BasketApi\\BasketApi.csproj",
+        "Action": "StartWithoutDebugging"
+      },
+      {
+        "Path": "Services\\Discount\\DiscountApi\\DiscountApi.csproj",
+        "Action": "StartWithoutDebugging"
+      },
+      {
+        "Path": "Services\\Order\\OrderApi\\OrderApi.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "IdentityServer\\DuedentIdentityServer\\DuedentIdentityServer.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "WebApps\\AspnetRunBasics\\AspnetRunBasics.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ApiGateways\\YarpApiGateway\\YarpApiGateway.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

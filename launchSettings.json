@@ -1,0 +1,21 @@
+{
+  "profiles": {
+    "Docker Compose": {
+      "commandName": "DockerCompose",
+      "commandVersion": "1.0",
+      "serviceActions": {
+        "catelogapi": "StartDebugging",
+        "basketapi": "StartDebugging",
+        "discountapi": "StartDebugging",
+        "yarpapigateway": "StartDebugging",
+        "orderapi": "StartDebugging",
+        "clientapp": "StartDebugging",
+        "dudeserver": "StartDebugging",
+        "project1": "StartDebugging",
+        "duedentidentityserver": "StartDebugging",
+        "shopping.web": "StartDebugging",
+        "aspnetrunbasics": "StartDebugging"
+      }
+    }
+  }
+}

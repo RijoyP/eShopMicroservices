@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catelogapi
+  namespace: ecommerce
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catelogapi
+  template:
+    metadata:
+      labels:
+        app: catelogapi
+    spec:
+      containers:
+      - name: catelogapi
+        image: rijoyp/catelogapi:1.0.0
+        resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "500m"
+        env:
+        - name: ASPNETCORE_ENVIRONMENT
+          value: Development
+        - name: ConnectionStrings__Database
+          value: Server=catelogdb;Port=5432;User Id=postgres;Password=postgres123;Database=CatelogDB;
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catelogapi
+  namespace: ecommerce
+spec:
+  ports:
+  - port: 8080
+    targetPort: 8080
+  selector:
+    app: catelogapi

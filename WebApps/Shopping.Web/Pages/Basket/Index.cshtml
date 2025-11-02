@@ -1,0 +1,20 @@
+﻿@page
+@model Shopping.Web.Pages.Basket.IndexModel
+@{
+    ViewData["Title"] = "Basket";
+}
+
+<h1>Your Basket</h1>
+
+<ul>
+    @foreach (var item in Model.BasketItems)
+    {
+        <li>
+            @item.Name - @item.Quantity x @item.Price.ToString("C")
+        </li>
+    }
+</ul>
+
+<form method="post" asp-page-handler="Checkout">
+    <button type="submit">Checkout</button>
+</form>

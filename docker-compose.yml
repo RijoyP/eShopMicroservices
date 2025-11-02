@@ -1,0 +1,132 @@
+version: '3.4'
+
+services:
+  catelogdb:
+   image: postgres
+
+  basketdb:
+   image: postgres
+
+  distributedcache:
+   image: redis
+
+  messagebroker:
+   image: rabbitmq:management
+   
+  orderdb:
+   image: mcr.microsoft.com/mssql/server
+
+  elasticsearch:
+   image: docker.elastic.co/elasticsearch/elasticsearch:7.9.2
+
+  kibana:
+   image: docker.elastic.co/kibana/kibana:7.9.2
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.53
+    ports:
+      - "16686:16686" # Jaeger UI
+      - "6831:6831/udp"
+    networks:
+      - monitoring
+
+  zipkin:
+    image: openzipkin/zipkin
+    container_name: zipkin
+    ports:
+      - "9411:9411" # Zipkin UI
+    networks:
+      - monitoring
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - monitoring
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning
+    networks:
+      - monitoring
+
+  basketapi:
+    image: ${DOCKER_REGISTRY-}basketapi
+    build:
+      context: .
+      dockerfile: Services/Basket/BasketApi/Dockerfile
+
+  catelogapi:
+    image: ${DOCKER_REGISTRY-}catelogapi
+    build:
+      context: .
+      dockerfile: Services/Catelog/CatelogApi/Dockerfile
+
+  discountapi:
+    image: ${DOCKER_REGISTRY-}discountapi
+    build:
+      context: .
+      dockerfile: Services/Discount/DiscountApi/Dockerfile
+
+  yarpapigateway:
+    image: ${DOCKER_REGISTRY-}yarpapigateway
+    build:
+      context: .
+      dockerfile: ApiGateways/YarpApiGateway/Dockerfile
+
+  orderapi:
+    image: ${DOCKER_REGISTRY-}orderapi
+    build:
+      context: .
+      dockerfile: Services/Order/OrderApi/Dockerfile
+
+  duedentidentityserver:
+    image: ${DOCKER_REGISTRY-}duedentidentityserver
+    build:
+      context: .
+      dockerfile: IdentityServer/DuedentIdentityServer/Dockerfile
+
+  # shopping.web:
+  #   image: ${DOCKER_REGISTRY-}shoppingweb
+  #   build:
+  #     context: .
+  #     dockerfile: WebApps/Shopping.Web/Dockerfile
+
+  # aspnetrunbasics:
+  #   image: ${DOCKER_REGISTRY-}aspnetrunbasics
+  #   build:
+  #     context: .
+  #     dockerfile: WebApps/AspnetRunBasics/Dockerfile
+
+volumes:
+  postgres_catelog: 
+  postgres_basket:
+  sqlserver_order:
+  elasticsearch_data:
+
+networks:
+  monitoring:
+    driver: bridge
+
+
+
+
+
+
+
+
+
+
+
+

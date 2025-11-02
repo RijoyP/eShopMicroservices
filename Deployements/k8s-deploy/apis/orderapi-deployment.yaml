@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orderapi
+  namespace: ecommerce
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orderapi
+  template:
+    metadata:
+      labels:
+        app: orderapi
+    spec:
+      containers:
+        - name: orderapi
+          image: rijoyp/orderapi:1.0.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "500m"
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: Development
+            - name: ConnectionStrings__Database
+              value: Server=orderdb;User Id=sa;Password=sqlserver@123;Database=OrderDB;Encrypt=false;TrustServerCertificate=True;
+            - name: MessageBrocker__Host
+              value: amqp://ecommerce-mq:5672
+            - name: MessageBrocker__UserName
+              value: guest
+            - name: MessageBrocker__Password
+              value: guest
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orderapi
+  namespace: ecommerce
+spec:
+  selector:
+    app: orderapi
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080

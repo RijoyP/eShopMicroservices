@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: basketapi
+  namespace: ecommerce
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: basketapi
+  template:
+    metadata:
+      labels:
+        app: basketapi
+    spec:
+      containers:
+        - name: basketapi
+          image: rijoyp/basketapi:1.0.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "500m"
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: Development
+            - name: ConnectionStrings__Database
+              value: Server=basketdb;Port=5432;User Id=postgres;Password=postgres123;Database=BasketDB;
+            - name: ConnectionStrings__Redis
+              value: distributedcache:6379
+            - name: MessageBrocker__Host
+              value: amqp://ecommerce-mq:5672
+            - name: MessageBrocker__UserName
+              value: guest
+            - name: MessageBrocker__Password
+              value: guest
+            - name: GrpcSetting__DiscountUrl
+              value: http://discountapi:8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: basketapi
+  namespace: ecommerce
+spec:
+  selector:
+    app: basketapi
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080

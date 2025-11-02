@@ -1,0 +1,32 @@
+trigger:
+  branches:
+    include:
+      - main
+
+variables:
+- group: Dev
+
+
+resources:
+  repositories:
+    - repository: templates
+      type: git
+      name: Base Foundation/CICD-Templates
+      ref: refs/heads/main
+
+    - repository: modules
+      type: git
+      name: Base Foundation/terraform-modules
+      endpoint: repoconnection
+      ref: refs/heads/main
+
+extends:
+  template: infra/ci-cd.yaml@templates
+  parameters:
+    serviceConnection: $(serviceConnection)
+    backendStorageAccountName: 'basesa' # Variable for the storage account
+    resourceGroupName: 'base-rg'
+    environment: 'dev'
+    backendStorageContianerName: $(storageContainerName)
+    backendStorageKey: "eshopmicroservice.tfstore"
+

@@ -1,0 +1,19 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: orderapi-vs
+  namespace: ecommerce
+spec:
+  gateways:
+  - istio-system/ecommerce-ingress-gateway
+  hosts:
+  - order.ecommerce.local
+  http:
+  - match:
+    - uri:
+        prefix: /
+    route:
+    - destination:
+        host: orderapi.ecommerce.svc.cluster.local
+        port:
+          number: 8080

@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: distributedcache
+  namespace: ecommerce
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: distributedcache
+  template:
+    metadata:
+      labels:
+        app: distributedcache
+    spec:
+      containers:
+        - name: redis
+          image: redis:7
+          ports:
+            - containerPort: 6379
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: distributedcache
+  namespace: ecommerce
+spec:
+  selector:
+    app: distributedcache
+  ports:
+    - protocol: TCP
+      port: 6379
+      targetPort: 6379

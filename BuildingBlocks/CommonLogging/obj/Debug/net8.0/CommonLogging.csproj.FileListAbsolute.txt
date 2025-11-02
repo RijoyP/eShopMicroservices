@@ -1,0 +1,13 @@
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\CommonLogging\bin\Debug\net8.0\CommonLogging.deps.json
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\CommonLogging\bin\Debug\net8.0\CommonLogging.dll
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\CommonLogging\bin\Debug\net8.0\CommonLogging.pdb
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\CommonLogging\obj\Debug\net8.0\CommonLogging.csproj.AssemblyReference.cache
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\CommonLogging\obj\Debug\net8.0\CommonLogging.GeneratedMSBuildEditorConfig.editorconfig
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\CommonLogging\obj\Debug\net8.0\CommonLogging.AssemblyInfoInputs.cache
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\CommonLogging\obj\Debug\net8.0\CommonLogging.AssemblyInfo.cs
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\CommonLogging\obj\Debug\net8.0\CommonLogging.csproj.CoreCompileInputs.cache
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\CommonLogging\obj\Debug\net8.0\CommonLogging.sourcelink.json
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\CommonLogging\obj\Debug\net8.0\CommonLogging.dll
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\CommonLogging\obj\Debug\net8.0\refint\CommonLogging.dll
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\CommonLogging\obj\Debug\net8.0\CommonLogging.pdb
+C:\Learn\CleanArchitect\eShopMicroService\BuildingBlocks\CommonLogging\obj\Debug\net8.0\ref\CommonLogging.dll

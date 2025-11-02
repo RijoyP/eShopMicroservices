@@ -1,0 +1,277 @@
+version: '3.4'
+
+services:  
+  catelogdb:
+    container_name: catelogdb
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+      POSTGRES_DB: CatelogDB
+    restart: always
+    ports:
+      - 5434:5432
+    networks:
+      - monitoring
+    volumes:
+      - postgres_catelog:/var/lib/postgresql/data/
+
+  basketdb:
+    container_name: basketdb
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+      POSTGRES_DB: BasketDB
+    restart: always
+    ports:
+      - 5433:5432
+    networks:
+      - monitoring
+    volumes:
+      - postgres_basket:/var/lib/postgresql/data/
+
+  distributedcache:
+   container_name: distributedcache
+   restart: always
+   ports:
+     - 6379:6379
+   networks:
+     - monitoring
+
+  orderdb:
+    container_name: orderdb
+    environment:
+     - ACCEPT_EULA=Y
+     - SA_PASSWORD=sqlserver@123
+    restart: always
+    ports:
+     - 1433:1433
+    networks:
+      - monitoring
+    volumes:
+      - sqlserver_order:/var/opt/mssql
+
+  messagebroker:
+    container_name: messagebroker
+    hostname: ecommerce-mq
+    environment:
+     - RABBITMQ_DEFAULT_USER=guest
+     - RABBITMQ_DEFAULT_PASS=guest
+    restart: always
+    ports:
+     - 5672:5672
+     - 15672:15672
+    networks:
+      - monitoring
+
+  elasticsearch:
+    container_name: elasticsearch
+    environment:
+      # - xpack.security.enabled=false      # Disable security
+        - xpack.monitoring.enabled=true  #7.9.2
+      # - xpack.monitoring.collection.enabled=true
+        - xpack.watcher.enabled=false      
+        - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+        - discovery.type=single-node
+    ports:
+      - "9200:9200"  # Elasticsearch API
+    networks:
+      - monitoring
+    # volumes:
+    #   - elasticsearch_data:/usr/share/elasticsearch/data
+
+  kibana:
+    container_name: kibana
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    ports:
+      - "5601:5601"  # Kibana UI
+    depends_on:
+      - elasticsearch
+    networks:
+      - monitoring
+
+  # clientapp:
+  #   environment:
+  #     - ASPNETCORE_ENVIRONMENT=Development
+  #     - ASPNETCORE_HTTP_PORTS=8080
+  #     - ASPNETCORE_HTTPS_PORTS=8081
+  #     - AuthAD__Authority=https://localhost:6061
+  #   ports:
+  #     - 6002:8080
+  #     - 6062:8081
+  #   volumes:
+  #     - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+  #     - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro
+
+  catelogapi:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ASPNETCORE_HTTPS_PORTS=8081
+      - ConnectionStrings__Database=Server=catelogdb;Port=5432;User Id=postgres;Password=postgres123;Database=CatelogDB;
+    ports:
+      - 6003:8080
+      - 6063:8081
+    depends_on: 
+      - catelogdb
+      - zipkin
+      - jaeger
+    networks:
+      - monitoring
+    volumes:
+      - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+      - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro
+
+  basketapi:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=https://+:443;https://+:8081;http://+:8080
+      # - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/basket.pfx
+      # - ASPNETCORE_Kestrel__Certificates__Default__Password=basket123
+      - ConnectionStrings__Database=Server=basketdb;Port=5432;User Id=postgres;Password=postgres123;Database=BasketDB;
+      - ConnectionStrings__Redis=distributedcache:6379
+      - GrpcSetting__DiscountUrl=https://discountapi:8080
+      - MessageBrocker__Host=amqp://ecommerce-mq:5672
+      - MessageBrocker__UserName=guest
+      - MessageBrocker__Password=guest
+      - AuthAD__Authority=https://dudeserver:8081
+    ports:
+      - 6004:8080
+      - 6064:8081
+    depends_on: 
+      - basketdb
+      - distributedcache
+      - zipkin
+      - jaeger
+    networks:
+      - monitoring
+    volumes:
+      - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+      - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro
+      # - ./Services/Basket/BasketApi/Certificates:/https:ro
+
+  discountapi:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ASPNETCORE_HTTPS_PORTS=8081
+      - ConnectionStrings__Database=Data Source=discountdb
+    ports:
+      - 6005:8080
+      - 6065:8081
+    depends_on: 
+      - zipkin
+      - jaeger
+    networks:
+      - monitoring
+    volumes:
+      - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+      - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro
+
+  orderapi:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ASPNETCORE_HTTPS_PORTS=8081
+      - ConnectionStrings__Database=Server=orderdb;User Id=sa;Password=sqlserver@123;Database=OrderDB;Encrypt=false;TrustServerCertificate=True;
+      - MessageBrocker__Host=amqp://ecommerce-mq:5672
+      - MessageBrocker__UserName=guest
+      - MessageBrocker__Password=guest
+    ports:
+      - 6006:8080
+      - 6066:8081
+    depends_on:
+      - orderdb
+      - messagebroker
+      - zipkin
+      - jaeger
+    networks:
+      - monitoring
+    volumes:
+      - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+      - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro
+
+  yarpapigateway:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ASPNETCORE_HTTPS_PORTS=8081
+    depends_on: 
+      - catelogapi
+      - basketapi
+      - orderapi
+      - discountapi
+    ports:
+      - 6000:8080
+      - 6060:8081
+    volumes:
+      - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+      - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro
+  
+  # dudeserver:
+  #   environment:
+  #     - ASPNETCORE_ENVIRONMENT=Development
+  #     - ASPNETCORE_HTTPS_PORTS=8080
+  #     - ASPNETCORE_HTTPS_PORTS=8081
+  #     - ClientUrls__RazorClient=https://localhost:6062
+  #     # - ASPNETCORE_URLS=https://+:443;https://+:8081;http://+:8080
+  #     # - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/auth.pfx
+  #     # - ASPNETCORE_Kestrel__Certificates__Default__Password=duende123
+  #   ports:
+  #     - 6001:8080
+  #     - 6061:8081
+  #   depends_on: 
+  #     - catelogapi
+  #     - basketapi
+  #     - orderapi
+  #     - discountapi
+  #     - clientapp
+  #   volumes:
+  #     - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+  #     - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro
+  #     # - ./IdentityServer/DudeServer/Certificates:/https:ro
+
+  duedentidentityserver:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ASPNETCORE_HTTPS_PORTS=8081
+      - ClientUrls__RazorClient=https://localhost:6062
+      # - ASPNETCORE_URLS=https://+:8081;http://+:8080
+      # - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/duendentidentityserver.pfx
+      # - ASPNETCORE_Kestrel__Certificates__Default__Password=duendentidentity123
+    ports:
+      - 6001:8080
+      - 6061:8081
+    volumes:
+      - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+      - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro
+      # - ./IdentityServer/DuedentIdentityServer/Certificates/duendentidentityserver.pfx:/https/duendentidentityserver.pfx:ro
+
+  # shopping.web:
+  #   environment:
+  #     - ASPNETCORE_ENVIRONMENT=Development
+  #     - ASPNETCORE_HTTP_PORTS=8080
+  #     - ASPNETCORE_HTTPS_PORTS=8081
+  #     - AuthAD__Authority=https://localhost:6061
+  #     - AuthAD__MetaData=https://localhost:6061
+  #   ports:
+  #     - 6002:8080
+  #     - 6062:8081
+  #   depends_on:
+  #     - duedentidentityserver
+  #   volumes:
+  #     - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+  #     - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro
+
+  # aspnetrunbasics:
+  #   environment:
+  #     - ASPNETCORE_ENVIRONMENT=Development
+  #     - ASPNETCORE_HTTP_PORTS=8080
+  #     - ASPNETCORE_HTTPS_PORTS=8081
+  #   ports:
+  #     - "8080"
+  #     - "8081"
+  #   volumes:
+  #     - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+  #     - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro

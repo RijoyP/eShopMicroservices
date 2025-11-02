@@ -1,0 +1,24 @@
+﻿@model Shopping.Web.Pages.Order.IndexModel
+@{
+    ViewData["Title"] = "Order Management";
+}
+
+<h1>Order Management</h1>
+
+<div>
+    <p>Manage your orders here.</p>
+</div>
+
+<h2>Catalog Items</h2>
+<ul>
+@foreach (var item in Model.CatalogItems)
+{
+    <li>
+        <strong>@item.Name</strong> - @item.Price.ToString("C")
+        <form method="post" asp-page-handler="AddToCart">
+            <input type="hidden" name="itemId" value="@item.Id" />
+            <button type="submit">Add to Cart</button>
+        </form>
+    </li>
+}
+</ul>

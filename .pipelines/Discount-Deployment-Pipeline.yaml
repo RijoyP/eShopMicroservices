@@ -1,0 +1,29 @@
+trigger:
+  branches:
+    include:
+      - main
+
+variables:
+- group: Dev
+
+
+resources:
+  repositories:
+    - repository: templates
+      type: git
+      name: Base Foundation/CICD-Templates
+      ref: refs/heads/main
+
+extends:
+  template: applications/profiles/dotnet/dotnet-build-none-none-trivy-push-acr.yaml@templates
+  parameters:
+    vmImage: 'ubuntu-latest'
+    poolName: ''
+    serviceConnection: $(serviceConnection)
+    applicationFolder: 'Services/Discount/DiscountApi'
+    dotnetVersion: '8.0.x'
+    # unitTestProjectPath: 'Services/Discount/Discount.Tests'
+    acrRegistry: $(acrName)
+    imageName: discountapi
+    
+
